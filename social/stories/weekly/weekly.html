@@ -364,13 +364,13 @@
     // ===== Week of Nov 30, 2026: Miami Art Week and Under the Stars (Dec 2) =====
     glance: () => {
       stage.className = 'light';
-      const days = params.get('rows') ? params.get('rows').split('|').map(r => { const [d, t, hl] = r.split('::'); return [d, t, hl ? 1 : 0]; }) : [['MON', 'Miami Art Week begins'], ['TUE', 'Art Miami + Design Miami open'], ['WED', 'Under the Stars <i>Basel Edition</i>', 1],
+      const days = params.get('rows') ? params.get('rows').split('|').map(r => { const [d, t, hl] = r.split('::'); return [d, t, hl ? 1 : 0]; }) : [['MON', 'Miami Art Week begins'], ['TUE', 'Art Miami + Design Miami open'], ['WED', 'Under the Stars <i>by Nolcha Shows</i>', 1],
                     ['THU', 'Art Basel preview days'], ['FRI', 'Art Basel opens to the public'], ['SAT', 'Untitled Art on Ocean Drive'], ['SUN', 'Art Basel closing day']];
       return `
         ${topRow('MIAMI ART WEEK')}
         ${headline(['Your week', '<em>at a glance</em>'], 290, 92)}
         <div class="cal" style="top:500px">${days.map(([d, t, hl], i) => `<div class="d${hl ? ' hl' : ''}" data-a="slide" data-t="${1.4 + i * 0.16}"><b>${d}</b><span>${t}</span></div>`).join('')}</div>
-        ${cta(955, 'SAVE THE DATE: DEC 2', 'arrow', 'Under the Stars. RSVP at luma.com/Underthestars')}
+        ${cta(955, 'SAVE THE DATE: DEC 2', 'arrow', 'Under the Stars. Invite only, register on the portal.')}
         ${footer()}`;
     },
     stars: () => {
@@ -382,12 +382,12 @@
       const past = [['WHEN', 'Wednesday, Dec 2'], ['WHERE', 'National Hotel, Miami Beach'], ['FOR', 'St. Jude Children’s Research Hospital']];
       const copy = {
         invite:   { head: ['Under the', '<em>Stars</em>'], sub: 'Basel Edition, presented by Nolcha Shows. Friends of Medicine is an official networking partner.', rows: full,
-                    cta: cta(955, 'REQUEST TO JOIN', 'down', 'luma.com/Underthestars') },
-        tomorrow: { head: ['Under the', '<em>Stars</em>'], sub: 'A night you don’t want to miss, filled with art performances that contribute to a greater cause.', rows: [['ENTRY', 'Tomorrow, 9 PM to 1 AM'], ['WHERE', 'National Hotel, Miami Beach'], ['FOR', 'St. Jude Children’s Research Hospital']],
-                    cta: cta(955, 'REQUEST TO JOIN', 'down', 'Your last chance to join us. luma.com/Underthestars') },
+                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Invite only. Register at friendsofmed.com/portal') },
+        tomorrow: { head: ['Under the', '<em>Stars</em>'], sub: 'Nolcha Shows’ Under the Stars, Basel Edition. A night you don’t want to miss, filled with art performances that contribute to a greater cause.', rows: [['ENTRY', 'Tomorrow, 9 PM to 1 AM'], ['WHERE', 'National Hotel, Miami Beach'], ['FOR', 'St. Jude Children’s Research Hospital']],
+                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Your last chance. Register at friendsofmed.com/portal') },
         tonight:  { head: ['Tonight we', '<em>come together</em>'], sub: 'Under the Stars, Basel Edition. We’re very grateful to be partnering with Nolcha Shows on this, and we’d love to see you there.', rows: short,
-                    cta: cta(955, 'REQUEST TO JOIN', 'down', 'See you tonight. luma.com/Underthestars') },
-        thanks:   { head: ['Under the', '<em>Stars</em>'], sub: 'Thank you for joining us. It was a very special night.', rows: past,
+                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Invite only. Register at friendsofmed.com/portal') },
+        thanks:   { head: ['Under the', '<em>Stars</em>'], sub: 'Thank you for joining us at Nolcha Shows’ Under the Stars, Basel Edition. It was a very special night.', rows: past,
                     cta: cta(955, 'RECAP COMING FRIDAY', 'arrow', 'Watch how the night went this Founders Friday.') },
       }[v];
       const two = v === 'tonight';
@@ -397,8 +397,8 @@
         ${topRow('MIAMI ART WEEK')}
         <div class="bigword" style="top:282px" data-a="fade" data-t="0.6">${hero}</div>
         ${headline(copy.head, 318, two ? 96 : 118)}
-        <div class="sub" style="top:${two ? 530 : 560}px;width:560px;font-size:${v === 'thanks' ? 34 : 28}px;line-height:${v === 'thanks' ? 40 : 34}px" data-a="fade" data-t="1.6">${copy.sub}</div>
-        <div class="details" style="top:${two ? 700 : v === 'thanks' ? 690 : 650}px">${copy.rows.map(([k, t], i) => `<div class="r" data-a="slide" data-t="${2.0 + i * 0.16}"><span>${k}</span><span>${t}</span></div>`).join('')}</div>
+        <div class="sub" style="top:${two ? 530 : 560}px;width:560px;font-size:${v === 'thanks' ? 32 : 28}px;line-height:${v === 'thanks' ? 38 : 34}px" data-a="fade" data-t="1.6">${copy.sub}</div>
+        <div class="details" style="top:${two ? 700 : v === 'thanks' ? 720 : v === 'tomorrow' ? 680 : 650}px">${copy.rows.map(([k, t], i) => `<div class="r" data-a="slide" data-t="${2.0 + i * 0.16}"><span>${k}</span><span>${t}</span></div>`).join('')}</div>
         ${copy.cta}
         ${footer()}`;
     },
