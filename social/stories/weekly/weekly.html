@@ -370,7 +370,7 @@
         ${topRow('MIAMI ART WEEK')}
         ${headline(['Your week', '<em>at a glance</em>'], 290, 92)}
         <div class="cal" style="top:500px">${days.map(([d, t, hl], i) => `<div class="d${hl ? ' hl' : ''}" data-a="slide" data-t="${1.4 + i * 0.16}"><b>${d}</b><span>${t}</span></div>`).join('')}</div>
-        ${cta(955, 'SAVE THE DATE: DEC 2', 'arrow', 'Under the Stars. Invite only, register on the portal.')}
+        ${cta(955, 'SAVE THE DATE: DEC 2', 'arrow', 'Under the Stars. Invite only. DM for more info.')}
         ${footer()}`;
     },
     stars: () => {
@@ -382,11 +382,11 @@
       const past = [['WHEN', 'Wednesday, Dec 2'], ['WHERE', 'National Hotel, Miami Beach'], ['FOR', 'St. Jude Children’s Research Hospital']];
       const copy = {
         invite:   { head: ['Under the', '<em>Stars</em>'], sub: 'Basel Edition, presented by Nolcha Shows. Friends of Medicine is an official networking partner.', rows: full,
-                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Invite only. Register at friendsofmed.com/portal') },
+                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Invite only. DM for more info.') },
         tomorrow: { head: ['Under the', '<em>Stars</em>'], sub: 'Nolcha Shows’ Under the Stars, Basel Edition. A night you don’t want to miss, filled with art performances that contribute to a greater cause.', rows: [['ENTRY', 'Tomorrow, 9 PM to 1 AM'], ['WHERE', 'National Hotel, Miami Beach'], ['FOR', 'St. Jude Children’s Research Hospital']],
-                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Your last chance. Register at friendsofmed.com/portal') },
+                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Invite only. DM for more info.') },
         tonight:  { head: ['Tonight we', '<em>come together</em>'], sub: 'Under the Stars, Basel Edition. We’re very grateful to be partnering with Nolcha Shows on this, and we’d love to see you there.', rows: short,
-                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Invite only. Register at friendsofmed.com/portal') },
+                    cta: cta(955, 'REQUEST AN INVITE', 'arrow', 'Invite only. DM for more info.') },
         thanks:   { head: ['Under the', '<em>Stars</em>'], sub: 'Thank you for joining us at Nolcha Shows’ Under the Stars, Basel Edition. It was a very special night.', rows: past,
                     cta: cta(955, 'RECAP COMING FRIDAY', 'arrow', 'Watch how the night went this Founders Friday.') },
       }[v];

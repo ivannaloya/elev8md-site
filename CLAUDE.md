@@ -25,4 +25,7 @@ Every time Ivanna asks for weekly stories:
    Tell Ivanna which stories need changes and which she must post by hand.
 
 Style rules: no "DM us" calls to action (DMs are not monitored); use email info@friendsofmed.com, the portal or a link.
+Exception, invite only events (for example Nolcha Shows' Under the Stars): never share the event link (André's rule, the link goes out
+through the portal system). The story button is "REQUEST AN INVITE" with the line "Invite only. DM for more info." on every
+invite story. Always credit the host when the event is a partner's (for example "Nolcha Shows' Under the Stars"); we are official partners.
 Keep text inside the Instagram story safe area (250px top and bottom on 1080x1920).
