@@ -1,4 +1,4 @@
-01_Mon_1207_1000_December_To-Do_List|mon&kicker=DECEMBER%20RESET&items=Book%20your%20checkup%20before%20Jan%201%7CThank%20one%20colleague%20by%20name%7CSay%20yes%20to%20one%20holiday%20invite%7CWater%20between%20holiday%20parties%7CMake%20one%20introduction
+01_Mon_1207_1000_December_To-Do_List_v2|mon&kicker=DECEMBER%20RESET&items=Book%20your%20checkup%20before%20Jan%201%7CThank%20one%20colleague%20by%20name%7CSay%20yes%20to%20one%20holiday%20invite%7CWater%20between%20holiday%20parties%7CMake%20one%20introduction&ctalabel=GET%20TICKETS%20FOR%20DEC%2017&ctanote=Our%20next%20event%3A%20Unwind%20Thursday%2C%20Fort%20Lauderdale.%20Link%20in%20bio.
 02_Tue_1208_1000_Tech_Tuesday_The_Tool_You_Cant_Live_Without_QUESTION|asktech&final=1
 03_Wed_1209_1000_Wellness_Wednesday_Holiday_Energy_Check_SLIDER|energy&final=1
 04_Thu_1210_1000_Only_In_Medicine|medlife
