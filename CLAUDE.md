@@ -28,4 +28,8 @@ Style rules: no "DM us" calls to action (DMs are not monitored); use email info@
 Exception, invite only events (for example Nolcha Shows' Under the Stars): never share the event link (André's rule, the link goes out
 through the portal system). The story button is "REQUEST AN INVITE" with the line "Invite only. DM for more info." on every
 invite story. Always credit the host when the event is a partner's (for example "Nolcha Shows' Under the Stars"); we are official partners.
+Facts and quotes: never invent. Events, dates, venues and numbers come from our Instagram (scrape @friends_of_medicine) or from Ivanna.
+Every quote is a real line from one of our reels, attributed to the person who said it (check the transcript and tagged accounts);
+anything we wrote ourselves is labeled as ours (for example "A clue from Friends of Medicine") and never put in quotation marks.
+Founders Friday quotes come from founders only. Don't reuse a quote or a template that ran in the last few weeks.
 Keep text inside the Instagram story safe area (250px top and bottom on 1080x1920).

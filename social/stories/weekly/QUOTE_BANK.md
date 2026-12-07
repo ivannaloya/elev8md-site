@@ -26,8 +26,9 @@ so check each quote against its reel before posting. Get the speaker's OK before
 
 | Quote | Speaker | Reel |
 |---|---|---|
+| "A lot of things I never thought I could do are actually not as difficult." | Dr. Morad Askari, founder, Revive Surgical Institute (used Dec 18) | https://www.instagram.com/p/DgQz5UDhXIH/ |
 | "If you experience success, you should be able to share that with others and it all comes back to you." | Guest on Money and Medicine, not named | https://www.instagram.com/p/DfilAF-xc9-/ |
-| "I walked into the room not looking for a job, and I actually walked out with a life-changing opportunity." | Physician assistant, not named | https://www.instagram.com/p/Dd1rCp0tRxC/ |
+| "I walked into the room not looking for a job, and I actually walked out with a life-changing opportunity." | Elizabet Genis, PA-C (tagged), physician assistant, not a founder. She joined Sam Tejada's team (CEO, Liquivida Wellness Center) | https://www.instagram.com/p/Dd1rCp0tRxC/ |
 | "We often don't have a chance in our busy professions to really meet people who can help us with needs that we may have." | Dr. Alejandro Badia (@badiahand), orthopedic hand surgeon | https://www.instagram.com/p/DHeh80dySWD/ |
 
 ## Unwind Thursday and community ideas

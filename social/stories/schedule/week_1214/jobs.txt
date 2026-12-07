@@ -1,8 +1,8 @@
-01_Mon_1214_1000_2026_Wrapped|wrapped
+01_Mon_1214_1000_2026_Wrapped_v2|wrapped
 02_Tue_1215_1000_Tech_Tuesday_Build_This_In_2027_QUESTION|techwish&final=1
-03_Tue_1215_1800_Guess_The_Specialty_QUIZ|guess&final=1
+03_Tue_1215_1800_Guess_The_Specialty_QUIZ_v2|guess&final=1
 04_Wed_1216_1000_Your_2026_Win_ADD_YOURS|win&final=1
-05_Thu_1217_1000_Holiday_Small_Talk_Upgraded|smalltalk
-06_Fri_1218_1000_Founders_Friday_Overheard|overheard&quote=I%20walked%20into%20the%20room%20not%20looking%20for%20a%20job%2C%20and%20I%20actually%20walked%20out%20with%20a%20life-changing%20opportunity.&by=A%20PHYSICIAN%20ASSISTANT%20IN%20OUR%20COMMUNITY
+05_Thu_1217_1000_Holiday_Small_Talk_Upgraded_v2|smalltalk
+06_Fri_1218_1000_Founders_Friday_Dr_Morad_Askari|overheard&label=FOUNDERS%20FRIDAY%20SPOTLIGHT&quote=A%20lot%20of%20things%20I%20never%20thought%20I%20could%20do%20are%20actually%20not%20as%20difficult.&by=DR.%20MORAD%20ASKARI%20%E2%80%A2%20FOUNDER%2C%20REVIVE%20SURGICAL%20INSTITUTE
 07_Sat_1219_1000_Weekend_Prescription_Travel_Edition|sat&kicker=HOLIDAY%20TRAVEL%20EDITION&items=Water%20before%20coffee%20at%20the%20airport.%7CComfortable%20shoes%2C%20always.%7CCall%20before%20you%20visit.%7CLeave%20work%20email%20unread.%7CSleep%20on%20the%20way%20there.
 08_Sun_1220_1800_Sunday_Reset_Before_The_Holiday_Week|sunrest&head=Before%20the%7C%3Cem%3Eholiday%20week%3C%2Fem%3E&sub=A%20few%20minutes%20tonight%20makes%20the%20week%20calmer.&items=Pick%20the%20days%20you%E2%80%99re%20truly%20off.%7CTell%20people%20when%20you%E2%80%99re%20unreachable.%7CPlan%20one%20thing%20just%20for%20you.&label=SAVE%20THIS%20FOR%20TONIGHT&note=Send%20it%20to%20someone%20who%20needs%20a%20break.

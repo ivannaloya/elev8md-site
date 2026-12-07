@@ -436,7 +436,7 @@
         ${topRow('FOUNDERS FRIDAY')}
         ${headline(['Founders', '<em>Friday</em>'], 280, 118)}
         <div class="card" style="top:540px" data-a="card" data-t="1.5">
-          <small>OVERHEARD AT FRIENDS OF MEDICINE</small>
+          <small>${params.get('label') || 'OVERHEARD AT FRIENDS OF MEDICINE'}</small>
           <p>“${params.get('quote') || 'Pretty much every time I go to one of these events, I get a good connection.'}”</p>
           <div class="by">${params.get('by') || 'PEDRO ROJAS • BUSINESS BROKER'}</div>
         </div>
@@ -605,7 +605,7 @@
     },
     wrapped: () => {
       stage.className = 'light';
-      const items = ['Unwind Thursdays in Fort Lauderdale and Miami', 'A Halloween edition, costume contest included', 'Thanksgiving week at Giselle Miami', 'Nolcha Shows’ Under the Stars, Basel Edition', 'Physicians, founders and friends, every month'];
+      const items = ['Unwind Thursdays at Giselle Miami', 'Tech Tuesday at Rosa Sky, Brickell', 'Wellness Wednesday, from Miami to Dallas', 'Founders Friday dinners in Miami', 'Unwind Thursday arrives in Fort Lauderdale', 'Official partners of Nolcha Shows’ Under the Stars'];
       return `
         <svg class="layer" width="720" height="1280"><defs>
           <filter id="wc7"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="40"/></filter>
@@ -614,8 +614,8 @@
         ${topRow('2026 WRAPPED')}
         ${headline(['2026,', '<em>wrapped</em>'], 290, 120)}
         <div class="sub" style="top:540px;width:520px;font-size:31px;line-height:37px" data-a="fade" data-t="1.4">A year of rooms worth showing up for:</div>
-        <div class="nlist" style="top:610px">${items.map((t, i) => `<div class="row" style="font-size:26px" data-a="slide" data-t="${1.9 + i * 0.3}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
-        ${cta(955, 'SEND THIS TO SOMEONE FROM THE ROOM', 'arrow', 'Thank you for being part of it.')}
+        <div class="nlist" style="top:600px">${items.map((t, i) => `<div class="row" style="font-size:26px;height:52px;line-height:52px" data-a="slide" data-t="${1.9 + i * 0.3}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
+        ${cta(965, 'ONE MORE BEFORE 2027', 'arrow', 'Unwind Thursday, Fort Lauderdale, Dec 17. Link in bio.')}
         ${footer()}`;
     },
     techwish: () => {
@@ -638,8 +638,8 @@
         ${topRow('GAME NIGHT')}
         ${headline(['Guess the', '<em>specialty</em>'], 290, 104)}
         <div class="card" style="top:520px;background:#fff" data-a="card" data-t="1.5">
-          <small>CLUE</small>
-          <p>“I spend my days with tiny patients, worried parents and a lot of stickers. Who am I?”</p>
+          <small>A CLUE FROM FRIENDS OF MEDICINE</small>
+          <p>I spend my days with tiny patients, worried parents and a lot of stickers. Who am I?</p>
         </div>
         ${askbox(790, 'QUIZ STICKER GOES HERE', 130)}
         ${cta(955, 'TAP YOUR ANSWER', 'arrow', 'Then tag the friend who should’ve guessed it.')}
@@ -661,28 +661,44 @@
     },
     smalltalk: () => {
       stage.className = 'dark';
-      const items = ['What’s the best thing you learned this year?', 'Who should I meet?', 'What are you building next?'];
+      const ask = ['What’s the best thing you learned this year?', 'Who should I meet tonight?', 'What are you building next?'];
+      const be = ['Phone in your pocket, not your hand.', 'Listen to understand, not to reply.', 'Remember one name. Use it twice.'];
+      const rows = (list, t0) => list.map((t, i) => `<div class="row" style="font-size:27px" data-a="slide" data-t="${t0 + i * 0.25}"><span class="num">0${i + 1}</span>${t}</div>`).join('');
       return `
         <div id="bokeh" class="layer"></div>
         ${topRow('UNWIND THURSDAY')}
         ${headline(['Holiday small talk,', '<em>upgraded</em>'], 280, 76)}
-        <div class="sub" style="top:480px;width:560px;font-size:31px;line-height:37px" data-a="fade" data-t="1.5">Skip “so, what do you do?” Try these at your next party:</div>
-        <div class="nlist" style="top:610px">${items.map((t, i) => `<div class="row" style="font-size:27px" data-a="slide" data-t="${2.0 + i * 0.3}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
-        ${cta(955, 'SAVE THIS FOR YOUR NEXT PARTY', 'arrow', 'Send it to your plus one.')}
+        <div class="caps" style="position:absolute;left:67px;top:470px;color:var(--gold)" data-a="fade" data-t="1.5">SKIP “SO, WHAT DO YOU DO?” ASK:</div>
+        <div class="nlist" style="top:495px">${rows(ask, 1.8)}</div>
+        <div class="caps" style="position:absolute;left:67px;top:675px;color:var(--gold)" data-a="fade" data-t="2.7">AND BE THERE:</div>
+        <div class="nlist" style="top:700px">${rows(be, 3.0)}</div>
+        ${cta(955, 'SAVE THIS FOR TONIGHT', 'arrow', 'Headed to Unwind Thursday in Fort Lauderdale? Bring these.')}
         ${footer()}`;
     },
     ooo: () => {
       stage.className = 'dark';
+      const items = ['Out of office on, phone on do not disturb.', 'Coverage confirmed, handoffs written.', 'Check on your doctor friends on call.', 'One full day with no work at all.'];
       return `
         <canvas id="mesh" class="layer" width="1080" height="1920" style="width:720px;height:1280px;opacity:0.3"></canvas>
-        ${topRow('TECH TUESDAY')}
-        ${headline(['Set your', '<em>out of office</em>'], 280, 104)}
-        <div class="sub" style="top:500px;width:560px;font-size:30px;line-height:36px" data-a="fade" data-t="1.4">Copy this one. You’ve earned it.</div>
-        <div class="card" style="top:580px" data-a="card" data-t="1.8">
-          <small>AUTO REPLY</small>
-          <p style="font-size:29px">“I’m off until January 2. For anything urgent, please contact the colleague covering for me. Everything else can wait, and so can I.”</p>
-        </div>
+        ${topRow('HOLIDAY PREP')}
+        ${headline(['Set yourself up', '<em>for the holidays</em>'], 280, 92)}
+        <div class="sub" style="top:490px;width:560px;font-size:31px;line-height:37px" data-a="fade" data-t="1.4">Before you log off, check these four:</div>
+        <div class="todo dark" style="top:580px">${items.map((t, i) => `<div class="item" style="font-size:28px;color:var(--cream);border-bottom-color:rgba(239,230,213,0.14)" data-a="slide" data-t="${1.8 + i * 0.2}">
+          <span class="box" style="border-color:var(--cream)"><i data-check="${3.0 + i * 0.4}"></i>${ICON.check}</span>${t}</div>`).join('')}</div>
         ${cta(955, 'SEND THIS TO SOMEONE WHO NEVER LOGS OFF', 'arrow', 'Happy holidays from Friends of Medicine.')}
+        ${footer()}`;
+    },
+    breathe: () => {
+      stage.className = 'light';
+      return `
+        <svg class="layer" width="720" height="1280"><defs><radialGradient id="brg" cx="50%" cy="45%"><stop offset="0" stop-color="#2a8378"/><stop offset="1" stop-color="#16564f"/></radialGradient></defs>
+          <circle cx="360" cy="770" r="190" fill="none" stroke="rgba(31,110,102,0.2)" stroke-width="2" stroke-dasharray="4 8"/>
+          <circle id="breath" cx="360" cy="770" r="190" fill="url(#brg)" opacity="0.92" style="transform-origin:360px 770px"/></svg>
+        <div id="breathLabel" style="position:absolute;left:0;right:0;top:750px;text-align:center;font-family:'Inter';font-weight:600;font-size:16px;letter-spacing:0.3em;color:var(--cream)">BREATHE IN</div>
+        ${topRow('WELLNESS WEDNESDAY')}
+        ${headline(['One breath', '<em>before the rush</em>'], 280, 92)}
+        <div class="sub" style="top:480px;width:540px;font-size:32px;line-height:38px" data-a="fade" data-t="1.2">The holidays get loud. Take ten seconds with us.</div>
+        ${cta(1000, 'SEND THIS TO SOMEONE WHO NEEDS A BREATH', 'heart')}
         ${footer()}`;
     },
     onshift: () => {
@@ -925,6 +941,17 @@
       const y = ((l.y0 + t * l.sp) % 1450) - 120, x = l.x + Math.sin(t * 0.9 + l.ph) * 40;
       Object.assign(l.el.style, { left: `${x}px`, top: `${y}px`, opacity: 0.7 * easeOut(prog(t, 0.2, 1.8)), transform: `rotate(${l.rot + t * 30}deg)` });
     });
+    const br = document.getElementById('breath');
+    if (br) {
+      const io = p => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+      let k, word;
+      if (t < 1) { k = 0.5; word = 'BREATHE IN'; }
+      else if (t < 4) { k = 0.5 + 0.5 * io((t - 1) / 3); word = 'BREATHE IN'; }
+      else if (t < 5.5) { k = 1; word = 'HOLD'; }
+      else { k = 1 - 0.5 * io(Math.min(1, (t - 5.5) / 4)); word = 'BREATHE OUT'; }
+      br.style.transform = `scale(${k})`;
+      const lb = document.getElementById('breathLabel'); lb.textContent = word; lb.style.opacity = easeOut(prog(t, 0.6, 1.2));
+    }
     SNOW.forEach(f => {
       const y = ((f.y0 + t * f.sp) % 1400) - 60, x = f.x + Math.sin(t * 0.8 + f.ph) * 22;
       Object.assign(f.el.style, { left: `${x}px`, top: `${y}px`, opacity: easeOut(prog(t, 0.2, 1.8)) });
