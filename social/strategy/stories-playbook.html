@@ -1,0 +1,283 @@
+<title>Stories Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a playbook Ivanna presents to the team
+   IDEA the page behaves like a stack of Instagram Story frames: the plan is shown as frames people actually see
+   PICTURE three phone frames in a row, the audience shrinking frame by frame (real exit data), real frame first
+   COLOUR Friends of Medicine brand: deep forest ground, cream paper, teal, gold accent
+   TYPE Cormorant Garamond display + Inter text (the story templates' own type)
+   LAYOUT laptop: title and three findings left, phones right; phone: title, phones, findings */
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e4,#0b1714);--paper:light-dark(#fffdf8,#12221e);--ink:light-dark(#10201c,#efe6d5);--soft:light-dark(#4b5a55,#b9c4bf);--forest:#0f2a26;--teal:light-dark(#1f6e66,#4fb3a5);--gold:#e0a85a;--line:light-dark(#e2d8c6,#24403a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,5.2vw,64px)}
+h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:10px}
+h3{font-size:26px;margin-bottom:6px}
+p{margin:0 0 12px}
+.hero{background:var(--forest);color:#efe6d5;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.lede{font-size:19px;color:#cfd8d3;max-width:34em;margin-top:16px}
+.who{font-size:14px;color:#9fb3ad;margin-top:18px}
+.finds{display:grid;gap:14px;margin-top:28px}
+.find{display:grid;grid-template-columns:5.2em 1fr;gap:14px;align-items:baseline;border-top:1px solid #2c4a44;padding-top:12px}
+.find b{font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1;color:var(--gold);white-space:nowrap}
+.find span{color:#dfe6e2;font-size:15px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.ph{aspect-ratio:9/16;border-radius:22px;padding:14px 12px;position:relative;overflow:hidden;border:6px solid #050c0a;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.ph .bars{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:3px}
+.ph .bars i{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:2px}
+.ph .bars i.on{background:#fff}
+.ph small{font-size:11px;letter-spacing:.06em;opacity:.85}
+.ph strong{font-family:"Cormorant Garamond",serif;font-size:clamp(17px,1.9vw,24px);line-height:1.05;font-weight:600}
+.real{background:radial-gradient(120% 80% at 30% 20%,#7f6a50,#2b241c 70%);color:#fff}
+.real .rec{position:absolute;top:22px;left:12px;font-size:11px;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:20px}
+.design{background:radial-gradient(110% 70% at 75% 15%,#16352f,#050a09);color:#efe6d5}
+.design strong em{color:#4fb3a5;font-style:italic}
+.stick{background:#f5eddf;color:#10201c}
+.sticker{background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 14px rgba(0,0,0,.15);margin-bottom:10px;font-size:12px}
+.sticker div{display:flex;gap:6px;margin-top:6px}
+.sticker span{flex:1;text-align:center;border:1px solid #d8cfbf;border-radius:8px;padding:5px 2px;font-size:11px}
+.still{text-align:center;margin-top:10px}
+.still b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold);line-height:1}
+.still span{font-size:13px;color:#b9c7c2}
+.note{font-size:13px;color:#9fb3ad;margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card p{color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--teal);margin-bottom:6px}
+.intro{max-width:46em;color:var(--soft);font-size:17px;margin-bottom:24px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.script{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.script header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:10px}
+.meta{font-size:13px;color:var(--soft)}
+.lines{display:grid;gap:8px}
+.ln{display:grid;grid-template-columns:7.5em 1fr;gap:12px;font-size:15px}
+.ln b{font-weight:600;color:var(--teal);font-size:13px;padding-top:2px}
+.say{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.3;font-style:italic}
+.tip{font-size:14px;color:var(--soft);margin-top:10px}
+.dec .script{border-left-color:var(--gold)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.rule{border-top:2px solid var(--teal);padding-top:10px;font-size:15px}
+.rule b{display:block;margin-bottom:4px}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--teal)}
+footer{font-size:13px;color:var(--soft)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:28px}.grid3{grid-template-columns:1fr}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.ln{grid-template-columns:1fr;gap:2px}.find{grid-template-columns:4.4em 1fr}.find b{font-size:32px}.phones{gap:8px}.ph{border-width:4px;border-radius:16px;padding:10px 8px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Stories people send, not skip</h1>
+      <p class="lede">A new plan for Friends of Medicine Stories: one real moment first, one designed frame second, fewer frames a day, and every story built to be forwarded to someone in medicine.</p>
+      <div class="finds">
+        <div class="find"><b>23.8%</b><span>of viewers leave on the very first Story frame, the biggest drop of all. Frame one has to earn the rest.</span></div>
+        <div class="find"><b>~90%</b><span>of viewers tap forward without reading once a brand posts more than 5 or 6 frames in a day.</span></div>
+        <div class="find"><b>Sends</b><span>per reach is the signal Instagram's head names first for reaching people who don't follow you yet.</span></div>
+      </div>
+      <p class="who">Prepared by Ivanna Loya for Friends of Medicine · December 2026</p>
+    </div>
+    <div>
+      <div class="phones" aria-label="Three story frames: real moment, designed frame, interactive sticker">
+        <div>
+          <div class="ph real"><div class="bars"><i class="on"></i><i></i><i></i></div><span class="rec">● Real</span><small>FRAME 1 · PHONE VIDEO</small><strong>"Quick one before rounds…"</strong></div>
+          <div class="still"><b>76</b><span>of 100 still watching</span></div>
+        </div>
+        <div>
+          <div class="ph design"><div class="bars"><i class="on"></i><i class="on"></i><i></i></div><small>FRAME 2 · DESIGNED</small><strong>Founders <em>Friday</em></strong></div>
+          <div class="still"><b>61</b><span>still watching</span></div>
+        </div>
+        <div>
+          <div class="ph stick"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="sticker">Guess the specialty 🩺<div><span>Derm</span><span>Peds</span><span>ER</span></div></div><small style="opacity:.6">FRAME 3 · STICKER</small></div>
+          <div class="still"><b>49</b><span>still watching</span></div>
+        </div>
+      </div>
+      <p class="note">Viewers left after each frame, using Socialinsider's 2025 average exit rates (23.8%, 20.5%, 18.5%) across 160,000+ brand Stories. Three frames keep about half the audience; that is why the plan stops at 2 to 4.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What the research says</h2>
+    <p class="intro">Instagram publishes no official Story benchmarks and many "best practice" articles quote unsourced numbers. These five points come from Instagram's own leadership or from large published datasets.</p>
+    <div class="grid3">
+      <div class="card"><span class="tag">Instagram, Adam Mosseri</span><h3>Built to be sent</h3><p>Sends per reach, likes per reach and watch time are the three signals he names. Sends matter most for reaching new people. Every Story should pass one test: would someone forward this to a friend in medicine?</p></div>
+      <div class="card"><span class="tag">Socialinsider 2025</span><h3>Frame one decides</h3><p>Exit rates are highest on the first frame (23.8%), then 20.5% and 18.5%. Open with the most human, most interesting moment of the day, never with a logo or a list.</p></div>
+      <div class="card"><span class="tag">Rival IQ, Socialinsider</span><h3>Fewer, better frames</h3><p>Past 5 or 6 frames a day almost everyone taps through. Accounts our size averaged about 12 Stories a month in 2025. Two to four frames a day is plenty.</p></div>
+      <div class="card"><span class="tag">HubSpot, Socialinsider</span><h3>Real beats polished</h3><p>The more a Story looks like an ad, the worse it tends to do. Casual, friend-like Stories hold attention better. Our designed frames stay, but a real moment goes in front of them.</p></div>
+      <div class="card"><span class="tag">Instagram features, Nov 2026</span><h3>Post in the moment</h3><p>Stories can now be edited for 15 minutes after posting without losing views, and followers can comment publicly. Live moments are lower risk than ever.</p></div>
+      <div class="card"><span class="tag">Healthcare accounts</span><h3>Series build habits</h3><p>Weekly formats people can expect (Cleveland Clinic uses Story quizzes, many clinics run a fixed "ask us" day) turn viewers into regulars. We keep our 7 day series and add a real frame to each.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--paper)">
+  <div class="wrap">
+    <h2>The new weekly rhythm</h2>
+    <p class="intro">Two frames a day, three on event days. Frame 1 is filmed on a phone by our on-camera host or a member. Frame 2 is the designed series story we already make.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Day</th><th>Frame 1 · real</th><th>Frame 2 · designed</th><th>Built to</th></tr></thead>
+      <tbody>
+        <tr><td>Mon</td><td>Monday Note: host, 15 seconds to camera</td><td>This week's to-do list</td><td>Set the week</td></tr>
+        <tr><td>Tue</td><td>Member clip: one tool they actually use</td><td>Tech Tuesday quote</td><td>Be sent to a colleague</td></tr>
+        <tr><td>Wed</td><td>Host's honest wellness moment</td><td>Wellness Wednesday + emoji slider</td><td>Get a reply</td></tr>
+        <tr><td>Thu</td><td>Event setup clip or countdown sticker</td><td>Unwind Thursday</td><td>Fill the room</td></tr>
+        <tr><td>Fri</td><td>Founder clip from a member</td><td>Founders Friday + "Ask a founder" box</td><td>Start a conversation</td></tr>
+        <tr><td>Sat</td><td>Reshare: "Spotted at Friends of Medicine"</td><td>Weekend prescription</td><td>Show real people</td></tr>
+        <tr><td>Sun</td><td>Rest day, no real frame</td><td>Sunday reset</td><td>Be saved</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Scripts for the host</h2>
+    <p class="intro">Written for our on-camera host. Every video is vertical, under 20 seconds, filmed at eye level by a window, with captions on. The first sentence is the hook: say it in the first two seconds.</p>
+
+    <div class="grid2">
+      <div class="script"><header><h3>Monday Note</h3><span class="meta">Every Monday · 15 sec · to camera</span></header>
+        <div class="lines">
+          <div class="ln"><b>Hook</b><span class="say">"One thing I'm doing differently this week."</span></div>
+          <div class="ln"><b>Body</b><span class="say">"I'm blocking thirty minutes on Thursday just to catch up with people outside my department. The best ideas I've had came from those conversations."</span></div>
+          <div class="ln"><b>Close</b><span class="say">"What's yours? Tap the box and tell me."</span></div>
+          <div class="ln"><b>On screen</b><span>Question sticker: "Your one thing this week"</span></div>
+        </div>
+        <p class="tip">Rotate the "one thing" weekly: a habit, a book, a person to thank, a boundary.</p>
+      </div>
+
+      <div class="script"><header><h3>Guess the Specialty</h3><span class="meta">Any weekday · 3 frames · quiz sticker</span></header>
+        <div class="lines">
+          <div class="ln"><b>Frame 1</b><span class="say">"I spend my days with tiny patients, giant parents, and a lot of stickers. Who am I?"</span></div>
+          <div class="ln"><b>Frame 2</b><span>Quiz sticker: Pediatrics · Dermatology · Emergency medicine</span></div>
+          <div class="ln"><b>Frame 3</b><span class="say">"Pediatrics! Tag the pediatrician who deserves a coffee."</span></div>
+        </div>
+        <p class="tip">A game instead of a vote. Clues can come from members' own words in our reels.</p>
+      </div>
+
+      <div class="script"><header><h3>Ask a Founder</h3><span class="meta">Fri question · Mon answer · 20 sec</span></header>
+        <div class="lines">
+          <div class="ln"><b>Friday</b><span>Question sticker on Founders Friday: "Ask a founder in medicine anything"</span></div>
+          <div class="ln"><b>Monday hook</b><span class="say">"You asked: how do you start a business without leaving medicine?"</span></div>
+          <div class="ln"><b>Answer</b><span class="say">"Here's what a founder in our community told us: start small, keep your clinical days, and find people who've done it. That's why our rooms exist."</span></div>
+          <div class="ln"><b>Close</b><span class="say">"Keep the questions coming."</span></div>
+        </div>
+        <p class="tip">One sticker turns into two Stories and gives people a reason to come back Monday.</p>
+      </div>
+
+      <div class="script"><header><h3>Things only people in medicine understand</h3><span class="meta">Mid-week · 15 sec · original humor</span></header>
+        <div class="lines">
+          <div class="ln"><b>Hook</b><span class="say">"Things only people in medicine understand, part one."</span></div>
+          <div class="ln"><b>Beat 1</b><span class="say">"Eating lunch at 4 p.m. and calling it a good day."</span></div>
+          <div class="ln"><b>Beat 2</b><span class="say">"Hearing a phone vibrate and checking your own pocket. Every time."</span></div>
+          <div class="ln"><b>Close</b><span class="say">"Send this to the one who gets it."</span></div>
+        </div>
+        <p class="tip">Always original. Instagram gives original content more reach than reposts.</p>
+      </div>
+
+      <div class="script"><header><h3>Event countdown</h3><span class="meta">3 to 5 days before · countdown sticker</span></header>
+        <div class="lines">
+          <div class="ln"><b>Clip</b><span>Host at the venue or holding the invite card, 8 seconds</span></div>
+          <div class="ln"><b>Say</b><span class="say">"In five days, this room fills up with doctors, founders and friends of medicine. Tap remind me."</span></div>
+          <div class="ln"><b>On screen</b><span>Countdown sticker to the event. Invite only events add: "Invite only. DM for more info."</span></div>
+        </div>
+        <p class="tip">Instagram notifies everyone who taps "remind me", with no event link needed.</p>
+      </div>
+
+      <div class="script"><header><h3>Three frame event recap</h3><span class="meta">Morning after every event</span></header>
+        <div class="lines">
+          <div class="ln"><b>Frame 1</b><span class="say">"Last night the room was full, and nobody wanted to leave."</span><span></span></div>
+          <div class="ln"><b>Frame 2</b><span>Best real clip of the night, 10 seconds, natural sound</span></div>
+          <div class="ln"><b>Frame 3</b><span>Designed thank you story, crediting the host or partner</span></div>
+        </div>
+        <p class="tip">Then reshare guests' Stories that tag us, with their OK, under "Spotted at Friends of Medicine".</p>
+      </div>
+
+      <div class="script"><header><h3>Member takeover</h3><span class="meta">Once a month · 4 to 6 frames</span></header>
+        <div class="lines">
+          <div class="ln"><b>Open</b><span class="say">"Hi, I'm Dr. [name], a [specialty]. I'm taking over Friends of Medicine today."</span></div>
+          <div class="ln"><b>Shots</b><span>Morning coffee, the commute, one moment from work (no patients on camera), lunch, one tip</span></div>
+          <div class="ln"><b>Close</b><span class="say">"This community is how I met [name]. Come find your people."</span></div>
+        </div>
+        <p class="tip">Brief the member with this page and the privacy rule: no patients, charts or screens.</p>
+      </div>
+
+      <div class="script"><header><h3>Spotted at Friends of Medicine</h3><span class="meta">Saturdays · reshares</span></header>
+        <div class="lines">
+          <div class="ln"><b>Ask first</b><span>"Loved your Story from Thursday! Mind if we reshare it on Friends of Medicine?"</span></div>
+          <div class="ln"><b>On screen</b><span>Their Story, plus a small label: "Spotted at Friends of Medicine"</span></div>
+          <div class="ln"><b>Close frame</b><span>"Tag us next time. We reshare our favorites every Saturday."</span></div>
+        </div>
+        <p class="tip">Real guests are the strongest proof a networking community can show.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dec" style="background:var(--paper)">
+  <div class="wrap">
+    <h2>December: celebrate 2026, set up 2027</h2>
+    <p class="intro">Holiday Stories built around the most sendable moments of the year.</p>
+    <div class="grid2">
+      <div class="script"><header><h3>To everyone on shift</h3><span class="meta">Dec 24, Dec 25, Dec 31 · 15 sec</span></header>
+        <div class="lines">
+          <div class="ln"><b>Hook</b><span class="say">"If you're working tonight, this one's for you."</span></div>
+          <div class="ln"><b>Body</b><span class="say">"While everyone else is at the table, you're keeping someone's family whole. Thank you."</span></div>
+          <div class="ln"><b>Close</b><span class="say">"Send this to someone working the holiday."</span></div>
+        </div>
+      </div>
+      <div class="script"><header><h3>Add Yours: my 2026 win</h3><span class="meta">Mid December · Add Yours sticker</span></header>
+        <div class="lines">
+          <div class="ln"><b>Host</b><span class="say">"My win this year: I finally said yes to the thing I'd been putting off. What's yours?"</span></div>
+          <div class="ln"><b>On screen</b><span>Add Yours sticker: "My 2026 win 🏆"</span></div>
+        </div>
+        <p class="tip">Every follower who adds theirs shows it to their own network.</p>
+      </div>
+      <div class="script"><header><h3>Friends of Medicine Wrapped</h3><span class="meta">Mon Dec 14 · 3 designed frames</span></header>
+        <div class="lines">
+          <div class="ln"><b>Frame 1</b><span class="say">"2026, wrapped."</span></div>
+          <div class="ln"><b>Frame 2</b><span>Events hosted, cities, members, introductions (real numbers from André)</span></div>
+          <div class="ln"><b>Frame 3</b><span class="say">"Thank you for being in the room. See you in 2027."</span></div>
+        </div>
+      </div>
+      <div class="script"><header><h3>Your prescription for 2027</h3><span class="meta">Dec 31 · prescription pad design</span></header>
+        <div class="lines">
+          <div class="ln"><b>Rx</b><span>One new introduction a week · Lunch away from your desk · Say yes to one event a month · Refills: unlimited</span></div>
+          <div class="ln"><b>Close</b><span class="say">"Doctor's orders. Save this for January."</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How we'll know it's working</h2>
+    <div class="rules">
+      <div class="rule"><b>Frame 1 exits</b>Below 23.8%, the 2025 average, means the hook works.</div>
+      <div class="rule"><b>Replies and shares</b>Count them weekly per Story; this is our closest view of sends.</div>
+      <div class="rule"><b>Frames a day</b>Stay at 2 to 4. More than 5 and people stop reading.</div>
+      <div class="rule"><b>Monthly review</b>Compare real frames against designed frames and keep what wins.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <p class="src">Sources: <a href="https://www.socialinsider.io/social-media-benchmarks/instagram-stories-benchmarks">Socialinsider 2025 Instagram Stories benchmarks</a> · <a href="https://creatortribune.com/story-views-dropping/">Rival IQ data via Creator Tribune</a> · <a href="https://uppbeat.io/blog/creator-news/whats-working-on-instagram-right-now-carousels-and-sends-says-adam-mosseri">Adam Mosseri on sends (Uppbeat)</a> · <a href="https://kompozy.io/news/instagram-mosseri-ranking-signals-guidance">Mosseri's per reach signals (Kompozy)</a> · <a href="https://blog.hubspot.com/marketing/images-gifs-video-best-on-instagram">HubSpot on Story formats</a> · <a href="https://www.thereelstars.com/creator-resources/instagram-story-editing-new-features-2026/">Story editing update, Nov 2026</a> · <a href="https://blog.hootsuite.com/instagram-stories/">Hootsuite on Story comments</a> · <a href="https://skedsocial.com/blog/5-healthcare-brands-thriving-on-social-media">Healthcare brands on Instagram (Sked)</a></p>
+    <footer>Friends of Medicine · info@friendsofmed.com · friendsofmed.com/portal</footer>
+  </div>
+</section>
