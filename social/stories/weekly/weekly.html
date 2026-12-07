@@ -178,6 +178,7 @@
   const cta = (y, label, icon, note, solid) => `<div class="cta" style="top:${y}px">
       <div class="pill${solid ? ' solid' : ''}" data-a="pop" data-t="3.4">${label}${ICON[icon]}</div>
       ${note ? `<div class="note" data-a="fade" data-t="3.8">${note}</div>` : ''}</div>`;
+  const askbox = (y, label, h = 150) => `<div class="askbox" style="top:${y}px;height:${h}px${params.has('final') ? ';border-color:transparent' : ''}" data-a="fade" data-t="2.2">${params.has('final') ? '' : label}</div>`;
   const footer = () => `<div class="footer" data-a="fade" data-t="4.1">FRIENDS OF MEDICINE</div>`;
 
   // Quotes are swappable from the URL: &quote=...&by=...
@@ -267,7 +268,7 @@
           <filter id="wc3"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="40"/></filter>
           <radialGradient id="tg3" cx="40%" cy="40%"><stop offset="0" stop-color="#2a8378"/><stop offset="1" stop-color="#16564f"/></radialGradient></defs>
           <circle id="blob" cx="660" cy="1130" r="200" fill="url(#tg3)" filter="url(#wc3)" opacity="0.92"/></svg>
-        ${topRow('SATURDAY OFF-CALL')}
+        ${topRow(params.get('kicker') || 'SATURDAY OFF-CALL')}
         ${headline(['Your Weekend', '<em>Prescription</em>'], 290, 96)}
         <div class="rx" data-a="fade" data-t="1.4">
           <div class="head"><div class="sym">\u211E</div><div class="meta">PATIENT: YOU<br>REFILLS: UNLIMITED</div></div>
@@ -293,13 +294,13 @@
     },
     check: () => {
       stage.className = 'light';
-      const items = ['Send a text that doesn’t need a reply.', 'Drop off a meal at the end of their shift.',
+      const items = params.get('items') ? params.get('items').split('|') : ['Send a text that doesn’t need a reply.', 'Drop off a meal at the end of their shift.',
                      'Save them a plate, even if it’s late.', 'Ask how they’re really doing, then listen.'];
       return `
-        ${topRow('HOLIDAY CHECK-IN')}
+        ${topRow(params.get('kicker') || 'HOLIDAY CHECK-IN')}
         ${headline(['Check on your', '<em>doctor friends</em>'], 290, 92)}
-        <div class="sub" style="top:480px;width:560px;font-size:30px;line-height:36px" data-a="fade" data-t="1.4">The holidays are great for most of us. In the hospital, they get hectic.</div>
-        <div class="bubble" style="top:580px" data-a="pop" data-t="2.0">Thinking of you on shift today. No need to text back.</div>
+        <div class="sub" style="top:480px;width:560px;font-size:30px;line-height:36px" data-a="fade" data-t="1.4">${params.get('sub') || 'The holidays are great for most of us. In the hospital, they get hectic.'}</div>
+        <div class="bubble" style="top:580px" data-a="pop" data-t="2.0">${params.get('bubble') || 'Thinking of you on shift today. No need to text back.'}</div>
         <div class="delivered" style="top:672px" data-a="fade" data-t="2.5">Delivered</div>
         <div class="nlist" style="top:705px">${items.map((t, i) => `<div class="row" data-a="slide" data-t="${2.7 + i * 0.2}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
         ${cta(950, 'SEND THIS TO SOMEONE ON CALL', 'arrow', 'Tag a friend in medicine')}
@@ -436,8 +437,8 @@
         ${headline(['Founders', '<em>Friday</em>'], 280, 118)}
         <div class="card" style="top:540px" data-a="card" data-t="1.5">
           <small>OVERHEARD AT FRIENDS OF MEDICINE</small>
-          <p>“Pretty much every time I go to one of these events, I get a good connection.”</p>
-          <div class="by">PEDRO ROJAS • BUSINESS BROKER</div>
+          <p>“${params.get('quote') || 'Pretty much every time I go to one of these events, I get a good connection.'}”</p>
+          <div class="by">${params.get('by') || 'PEDRO ROJAS • BUSINESS BROKER'}</div>
         </div>
         ${cta(955, 'NOMINATE A FOUNDER', 'mail', 'info@friendsofmed.com')}
         ${footer()}`;
@@ -498,20 +499,21 @@
     },
     sunrest: () => {
       stage.className = 'dark warm';
-      const items = ['Make a breakfast worth sitting down for.', 'Put one fun thing on this week\u2019s calendar.', 'Text someone you\u2019re grateful for.'];
+      const items = params.get('items') ? params.get('items').split('|') : ['Make a breakfast worth sitting down for.', 'Put one fun thing on this week\u2019s calendar.', 'Text someone you\u2019re grateful for.'];
+      const head = params.get('head') ? params.get('head').split('|') : ['Rest is part', '<em>of the work</em>'];
       return `
         <div id="stars" class="layer"></div>
         <div class="horizon" id="horizon"></div>
         ${topRow('SUNDAY RESET')}
-        ${headline(['Rest is part', '<em>of the work</em>'], 280, 96)}
-        <div class="sub" style="top:500px;width:540px;font-size:34px;line-height:40px" data-a="fade" data-t="1.5">Slow Sundays are how good weeks begin.</div>
+        ${headline(head, 280, 96)}
+        <div class="sub" style="top:500px;width:540px;font-size:34px;line-height:40px" data-a="fade" data-t="1.5">${params.get('sub') || 'Slow Sundays are how good weeks begin.'}</div>
         <div class="nlist" style="top:640px">${items.map((t, i) => `<div class="row" data-a="slide" data-t="${2.2 + i * 0.22}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
-        ${cta(950, 'SAVE THIS FOR NEXT SUNDAY', 'arrow', 'Tag someone who needs a slow Sunday.')}
+        ${cta(950, params.get('label') || 'SAVE THIS FOR NEXT SUNDAY', 'arrow', params.get('note') || 'Tag someone who needs a slow Sunday.')}
         ${footer()}`;
     },
     sun: () => {
       stage.className = 'dark warm';
-      const week = [['MON', 'Your <em>To-Do List</em>'], ['TUE', 'Tech <em>Tuesday</em>'], ['WED', 'Wellness <em>Wednesday</em>'],
+      const week = params.get('week') ? params.get('week').split('|').map(r => r.split('::')) : [['MON', 'Your <em>To-Do List</em>'], ['TUE', 'Tech <em>Tuesday</em>'], ['WED', 'Wellness <em>Wednesday</em>'],
                     ['THU', params.get('thu') || 'Unwind <em>Thursday</em>'], ['FRI', 'Founders <em>Friday</em>']];
       return `
         <div id="stars" class="layer"></div>
@@ -524,6 +526,201 @@
           ${week.map(([d, n], i) => `<div class="day" data-a="slide" data-t="${2.4 + i * 0.18}"><span>${d}</span><span>${n}</span></div>`).join('')}
         </div>
         ${cta(950, 'SEE UPCOMING EVENTS', 'arrow', 'friendsofmed.com/events')}
+        ${footer()}`;
+    },
+
+    // ===== December 2026 =====
+    // Question, slider and Add Yours stories keep an empty box where the sticker goes (&final hides its outline).
+    asktech: () => {
+      stage.className = 'dark';
+      return `
+        <canvas id="mesh" class="layer" width="1080" height="1920" style="width:720px;height:1280px;opacity:0.35"></canvas>
+        ${topRow('TECH TUESDAY')}
+        ${headline(['The tool you', '<em>can’t live without</em>'], 280, 92)}
+        <div class="sub" style="top:490px;width:560px;font-size:32px;line-height:38px" data-a="fade" data-t="1.5">What’s one app or tool that saves you an hour a week?</div>
+        ${askbox(640, 'QUESTION STICKER GOES HERE')}
+        ${cta(955, 'ANSWER BELOW', 'down', 'We’ll share the best ones Friday.')}
+        ${footer()}`;
+    },
+    energy: () => {
+      stage.className = 'light';
+      const items = ['Ten minutes outside before your shift.', 'One alcohol-free night this week.', 'In bed before midnight, twice.'];
+      return `
+        <svg class="layer" width="720" height="1280"><defs>
+          <filter id="wc6"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="41"/><feDisplacementMap in="SourceGraphic" scale="40"/></filter></defs>
+          <circle id="blob" cx="650" cy="230" r="200" fill="#e0a85a" filter="url(#wc6)" opacity="0.85"/></svg>
+        ${topRow('WELLNESS WEDNESDAY')}
+        ${headline(['Holiday', '<em>energy check</em>'], 290, 96)}
+        <div class="sub" style="top:490px;width:520px;font-size:32px;line-height:38px" data-a="fade" data-t="1.4">How’s your battery this week?</div>
+        ${askbox(560, 'EMOJI SLIDER GOES HERE', 120)}
+        <div class="caps" style="position:absolute;left:67px;top:712px;color:var(--teal)" data-a="fade" data-t="2.2">THREE QUICK RECHARGES</div>
+        <div class="nlist" style="top:740px">${items.map((t, i) => `<div class="row" data-a="slide" data-t="${2.4 + i * 0.2}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
+        ${cta(955, 'SLIDE TO ANSWER', 'arrow', 'Then send it to your call partner.')}
+        ${footer()}`;
+    },
+    medlife: () => {
+      stage.className = 'dark';
+      const items = ['Lunch at 4 p.m. counts as a good day.', 'Checking your pocket when any phone buzzes.', 'Your schedule needs a whole paragraph.', 'The “quick question” at every party.'];
+      return `
+        <div id="bokeh" class="layer"></div>
+        ${topRow('UNWIND THURSDAY')}
+        ${headline(['Only in', '<em>medicine</em>'], 280, 118)}
+        <div class="sub" style="top:520px;width:560px;font-size:31px;line-height:37px" data-a="fade" data-t="1.5">Things only people in medicine understand:</div>
+        <div class="nlist" style="top:610px">${items.map((t, i) => `<div class="row" data-a="slide" data-t="${2.0 + i * 0.35}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
+        ${cta(955, 'SEND THIS TO THE ONE WHO GETS IT', 'arrow', 'Tag a friend in medicine.')}
+        ${footer()}`;
+    },
+    hanukkah: () => {
+      stage.className = 'dark';
+      stage.style.background = 'radial-gradient(110% 70% at 50% 85%, #1b2f5e 0%, #0a1430 50%, #03060f 100%)';
+      const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => 120 + i * 60);
+      const candle = (x, i) => {
+        const shamash = i === 4, top = shamash ? 660 : 700;
+        return `<rect x="${x - 9}" y="${top}" width="18" height="${shamash ? 90 : 70}" rx="3" fill="#e9eef8"/>
+          <g data-a="fade" data-t="${shamash ? 1.4 : 2.0 + (8 - i - (i > 4 ? 1 : 0)) * 0.25}"><ellipse cx="${x}" cy="${top - 18}" rx="9" ry="18" fill="#f6c25b"/><ellipse cx="${x}" cy="${top - 12}" rx="4" ry="9" fill="#fff4d6"/><circle cx="${x}" cy="${top - 16}" r="30" fill="rgba(246,194,91,0.18)"/></g>`;
+      };
+      return `
+        <div id="stars" class="layer"></div>
+        <svg class="layer" width="720" height="1280">
+          <path d="M120 770 Q360 890 600 770" stroke="#e0a85a" stroke-width="10" fill="none"/>
+          <rect x="350" y="750" width="20" height="150" fill="#e0a85a"/><rect x="280" y="895" width="160" height="16" rx="8" fill="#e0a85a"/>
+          ${xs.map(candle).join('')}</svg>
+        ${topRow('HAPPY HANUKKAH')}
+        ${headline(['Happy', '<em>Hanukkah</em>'], 280, 118)}
+        <div class="sub" style="top:520px;width:560px;font-size:32px;line-height:38px" data-a="fade" data-t="1.5">Wishing light, warmth and good company to everyone celebrating in our community.</div>
+        ${cta(960, 'SEND SOME LIGHT', 'heart', 'Tag someone celebrating.')}
+        ${footer()}`;
+    },
+    askfounder: () => {
+      stage.className = 'dark';
+      return `
+        <svg id="city" class="layer" width="720" height="1280"></svg>
+        ${topRow('FOUNDERS FRIDAY')}
+        ${headline(['Ask a founder', '<em>anything</em>'], 280, 98)}
+        <div class="sub" style="top:500px;width:560px;font-size:31px;line-height:37px" data-a="fade" data-t="1.5">Building something in medicine? Ask the founders in our community. Answers on Monday.</div>
+        ${askbox(650, 'QUESTION STICKER GOES HERE', 150)}
+        ${cta(955, 'ASK BELOW', 'down', 'We read every question.')}
+        ${footer()}`;
+    },
+    wrapped: () => {
+      stage.className = 'light';
+      const items = ['Unwind Thursdays in Fort Lauderdale and Miami', 'A Halloween edition, costume contest included', 'Thanksgiving week at Giselle Miami', 'Nolcha Shows’ Under the Stars, Basel Edition', 'Physicians, founders and friends, every month'];
+      return `
+        <svg class="layer" width="720" height="1280"><defs>
+          <filter id="wc7"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="40"/></filter>
+          <radialGradient id="tg7" cx="40%" cy="40%"><stop offset="0" stop-color="#2a8378"/><stop offset="1" stop-color="#16564f"/></radialGradient></defs>
+          <circle id="blob" cx="650" cy="250" r="200" fill="url(#tg7)" filter="url(#wc7)" opacity="0.92"/></svg>
+        ${topRow('2026 WRAPPED')}
+        ${headline(['2026,', '<em>wrapped</em>'], 290, 120)}
+        <div class="sub" style="top:540px;width:520px;font-size:31px;line-height:37px" data-a="fade" data-t="1.4">A year of rooms worth showing up for:</div>
+        <div class="nlist" style="top:610px">${items.map((t, i) => `<div class="row" style="font-size:26px" data-a="slide" data-t="${1.9 + i * 0.3}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
+        ${cta(955, 'SEND THIS TO SOMEONE FROM THE ROOM', 'arrow', 'Thank you for being part of it.')}
+        ${footer()}`;
+    },
+    techwish: () => {
+      stage.className = 'dark';
+      return `
+        <canvas id="mesh" class="layer" width="1080" height="1920" style="width:720px;height:1280px;opacity:0.35"></canvas>
+        ${topRow('TECH TUESDAY')}
+        ${headline(['Build this', '<em>in 2027</em>'], 280, 110)}
+        <div class="sub" style="top:510px;width:560px;font-size:32px;line-height:38px" data-a="fade" data-t="1.5">What’s one thing someone should build for people in medicine?</div>
+        ${askbox(660, 'QUESTION STICKER GOES HERE')}
+        ${cta(955, 'PITCH IT BELOW', 'down', 'We’ll share the best ideas.')}
+        ${footer()}`;
+    },
+    guess: () => {
+      stage.className = 'light';
+      return `
+        <svg class="layer" width="720" height="1280"><defs>
+          <filter id="wc8"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="19"/><feDisplacementMap in="SourceGraphic" scale="40"/></filter></defs>
+          <circle id="blob" cx="660" cy="1140" r="200" fill="#e0a85a" filter="url(#wc8)" opacity="0.85"/></svg>
+        ${topRow('GAME NIGHT')}
+        ${headline(['Guess the', '<em>specialty</em>'], 290, 104)}
+        <div class="card" style="top:520px;background:#fff" data-a="card" data-t="1.5">
+          <small>CLUE</small>
+          <p>“I spend my days with tiny patients, worried parents and a lot of stickers. Who am I?”</p>
+        </div>
+        ${askbox(790, 'QUIZ STICKER GOES HERE', 130)}
+        ${cta(955, 'TAP YOUR ANSWER', 'arrow', 'Then tag the friend who should’ve guessed it.')}
+        ${footer()}`;
+    },
+    win: () => {
+      stage.className = 'light';
+      return `
+        <svg class="layer" width="720" height="1280"><defs>
+          <filter id="wc9"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="23"/><feDisplacementMap in="SourceGraphic" scale="40"/></filter>
+          <radialGradient id="tg9" cx="40%" cy="40%"><stop offset="0" stop-color="#e8b96e"/><stop offset="1" stop-color="#c98a3e"/></radialGradient></defs>
+          <circle id="blob" cx="720" cy="200" r="200" fill="url(#tg9)" filter="url(#wc9)" opacity="0.85"/></svg>
+        ${topRow('YEAR IN REVIEW')}
+        ${headline(['Your 2026', '<em>win</em>'], 290, 108)}
+        <div class="sub" style="top:540px;width:540px;font-size:32px;line-height:38px" data-a="fade" data-t="1.5">Big or small, it counts. Add yours below and cheer on everyone else’s.</div>
+        ${askbox(690, 'ADD YOURS STICKER GOES HERE', 170)}
+        ${cta(955, 'ADD YOURS', 'arrow', 'Mine: saying yes to the thing I kept putting off.')}
+        ${footer()}`;
+    },
+    smalltalk: () => {
+      stage.className = 'dark';
+      const items = ['What’s the best thing you learned this year?', 'Who should I meet?', 'What are you building next?'];
+      return `
+        <div id="bokeh" class="layer"></div>
+        ${topRow('UNWIND THURSDAY')}
+        ${headline(['Holiday small talk,', '<em>upgraded</em>'], 280, 76)}
+        <div class="sub" style="top:480px;width:560px;font-size:31px;line-height:37px" data-a="fade" data-t="1.5">Skip “so, what do you do?” Try these at your next party:</div>
+        <div class="nlist" style="top:610px">${items.map((t, i) => `<div class="row" style="font-size:27px" data-a="slide" data-t="${2.0 + i * 0.3}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
+        ${cta(955, 'SAVE THIS FOR YOUR NEXT PARTY', 'arrow', 'Send it to your plus one.')}
+        ${footer()}`;
+    },
+    ooo: () => {
+      stage.className = 'dark';
+      return `
+        <canvas id="mesh" class="layer" width="1080" height="1920" style="width:720px;height:1280px;opacity:0.3"></canvas>
+        ${topRow('TECH TUESDAY')}
+        ${headline(['Set your', '<em>out of office</em>'], 280, 104)}
+        <div class="sub" style="top:500px;width:560px;font-size:30px;line-height:36px" data-a="fade" data-t="1.4">Copy this one. You’ve earned it.</div>
+        <div class="card" style="top:580px" data-a="card" data-t="1.8">
+          <small>AUTO REPLY</small>
+          <p style="font-size:29px">“I’m off until January 2. For anything urgent, please contact the colleague covering for me. Everything else can wait, and so can I.”</p>
+        </div>
+        ${cta(955, 'SEND THIS TO SOMEONE WHO NEVER LOGS OFF', 'arrow', 'Happy holidays from Friends of Medicine.')}
+        ${footer()}`;
+    },
+    onshift: () => {
+      stage.className = 'dark warm';
+      return `
+        <div id="stars" class="layer"></div>
+        <div class="horizon" id="horizon"></div>
+        ${topRow('CHRISTMAS EVE')}
+        ${headline(['If you’re working', '<em>tonight</em>'], 280, 92)}
+        <div class="sub" style="top:490px;width:560px;font-size:34px;line-height:41px" data-a="fade" data-t="1.5">this one’s for you. While everyone else is at the table, you’re keeping someone’s family whole.</div>
+        <div class="sub" style="top:700px;width:560px;font-size:46px;line-height:50px;font-style:normal" data-a="pop" data-t="2.6">Thank you.</div>
+        ${cta(955, 'SEND THIS TO SOMEONE ON SHIFT', 'heart', 'From all of us at Friends of Medicine.')}
+        ${footer()}`;
+    },
+    xmas: () => {
+      stage.className = 'light';
+      return `
+        <div id="snow" class="layer"></div>
+        ${topRow('MERRY CHRISTMAS')}
+        ${headline(['Happy', '<em>holidays</em>'], 290, 132)}
+        <div class="sub" style="top:572px;width:560px;font-size:36px;line-height:42px" data-a="fade" data-t="1.5">To the physicians, nurses, founders and friends who made this year:</div>
+        <div class="body" style="top:715px;width:560px;color:rgba(10,21,19,0.8)" data-a="fade" data-t="2.2">Thank you for every room you filled and every introduction you made. Wherever you are today, at the table or on shift, we’re grateful for you.</div>
+        ${cta(955, 'SEE YOU IN 2027', 'arrow', 'friendsofmed.com/events')}
+        ${footer()}`;
+    },
+    kwanzaa: () => {
+      stage.className = 'dark';
+      const cols = ['#b3262e', '#b3262e', '#b3262e', '#111', '#1f7a3a', '#1f7a3a', '#1f7a3a'];
+      const xs = cols.map((c, i) => 180 + i * 60);
+      return `
+        <div id="stars" class="layer"></div>
+        <svg class="layer" width="720" height="1280">
+          <rect x="150" y="780" width="420" height="34" rx="10" fill="#8a5a2b"/><rect x="190" y="814" width="340" height="18" rx="6" fill="#6e4520"/>
+          ${xs.map((x, i) => `<rect x="${x - 10}" y="680" width="20" height="100" rx="3" fill="${cols[i]}" stroke="rgba(255,255,255,0.25)"/>`).join('')}
+          <g data-a="fade" data-t="2.0"><ellipse cx="360" cy="662" rx="10" ry="20" fill="#f6c25b"/><ellipse cx="360" cy="668" rx="4" ry="10" fill="#fff4d6"/><circle cx="360" cy="664" r="34" fill="rgba(246,194,91,0.18)"/></g></svg>
+        ${topRow('HAPPY KWANZAA')}
+        ${headline(['Happy', '<em>Kwanzaa</em>'], 280, 118)}
+        <div class="sub" style="top:520px;width:560px;font-size:32px;line-height:38px" data-a="fade" data-t="1.5">Today’s principle is Umoja, unity. Wishing our community a joyful week together.</div>
+        ${cta(955, 'SHARE THE JOY', 'heart', 'Tag someone celebrating.')}
         ${footer()}`;
     },
   };
@@ -556,6 +753,15 @@
     d.innerHTML = `<path d="M12 2C7 6 4 10 5 15c1 4 4 6 7 7 3-1 6-3 7-7 1-5-2-9-7-13z" fill="${colors[i % 4]}"/><path d="M12 4v18" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>`;
     d.style.position = 'absolute'; leafBox.appendChild(d);
     LEAVES.push({ el: d, x: 380 + rnd() * 360, y0: rnd() * 1400, sp: 40 + rnd() * 50, ph: rnd() * 6, rot: rnd() * 360 });
+  }
+
+  // Christmas snow.
+  const snowBox = document.getElementById('snow');
+  const SNOW = [];
+  if (snowBox) for (let i = 0; i < 46; i++) {
+    const d = document.createElement('i'), r = 4 + rnd() * 9;
+    Object.assign(d.style, { position: 'absolute', width: `${r}px`, height: `${r}px`, borderRadius: '50%', background: i % 5 ? 'rgba(31,110,102,0.35)' : 'rgba(224,168,90,0.6)' });
+    snowBox.appendChild(d); SNOW.push({ el: d, x: rnd() * 720, y0: rnd() * 1400, sp: 25 + rnd() * 35, ph: rnd() * 6 });
   }
 
   // Under the Stars: a few gold constellations drawn between points.
@@ -611,7 +817,7 @@
       const u = k / (cols - 1), v = r / (rows - 1);
       const x = -40 + u * 800, depth = 0.55 + v * 0.45;
       // With a quote on screen, the wave sits lower and flatter so it stays under the text.
-      const [mb, ms, ma] = params.get('quote') ? [860, 90, 0.4] : [610, 190, 1];
+      const [mb, ms, ma] = params.get('quote') || stage.querySelector('.askbox') ? [860, 90, 0.4] : [610, 190, 1];
       const y = mb + v * ms - (Math.sin(u * 6 + t * 0.9) * 40 + Math.cos(u * 3.3 - t * 0.6 + v * 2) * 30 + Math.exp(-((u - 0.62) ** 2) / 0.02) * 110) * depth * ma;
       pts.push([x, y, depth]);
     }
@@ -717,6 +923,10 @@
     LEAVES.forEach(l => {
       const y = ((l.y0 + t * l.sp) % 1450) - 120, x = l.x + Math.sin(t * 0.9 + l.ph) * 40;
       Object.assign(l.el.style, { left: `${x}px`, top: `${y}px`, opacity: 0.7 * easeOut(prog(t, 0.2, 1.8)), transform: `rotate(${l.rot + t * 30}deg)` });
+    });
+    SNOW.forEach(f => {
+      const y = ((f.y0 + t * f.sp) % 1400) - 60, x = f.x + Math.sin(t * 0.8 + f.ph) * 22;
+      Object.assign(f.el.style, { left: `${x}px`, top: `${y}px`, opacity: easeOut(prog(t, 0.2, 1.8)) });
     });
     CONS.forEach(l => { const st = 0.8 + (+l.dataset.g) * 0.5 + (+l.dataset.i) * 0.25; l.style.strokeDashoffset = l.dataset.len * (1 - easeOut(prog(t, st, st + 0.6))); });
     STARS.forEach(st => { st.el.style.opacity = easeOut(prog(t, 0.2, 2)) * (0.35 + 0.65 * Math.abs(Math.sin(t * st.sp + st.ph))); });

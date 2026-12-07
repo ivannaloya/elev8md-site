@@ -1,0 +1,8 @@
+01_Mon_1207_1000_December_To-Do_List|mon&kicker=DECEMBER%20RESET&items=Book%20your%20checkup%20before%20Jan%201%7CThank%20one%20colleague%20by%20name%7CSay%20yes%20to%20one%20holiday%20invite%7CWater%20between%20holiday%20parties%7CMake%20one%20introduction
+02_Tue_1208_1000_Tech_Tuesday_The_Tool_You_Cant_Live_Without_QUESTION|asktech&final=1
+03_Wed_1209_1000_Wellness_Wednesday_Holiday_Energy_Check_SLIDER|energy&final=1
+04_Thu_1210_1000_Only_In_Medicine|medlife
+05_Thu_1210_1800_Happy_Hanukkah|hanukkah
+06_Fri_1211_1000_Founders_Friday_Ask_A_Founder_QUESTION|askfounder&final=1
+07_Sat_1212_1000_Weekend_Prescription_Holiday_Edition|sat&kicker=HOLIDAY%20EDITION&items=One%20party%20you%20actually%20want%20to%20go%20to.%7COne%20real%20nap%2C%20no%20alarm.%7COne%20walk%20without%20your%20phone.%7COne%20plate%20you%20didn%E2%80%99t%20cook.%7COne%20night%20of%20no%20shop%20talk.
+08_Sun_1213_1800_Sunday_Reset_Next_Week|sun&week=MON%3A%3AFriends%20of%20Medicine%20%3Cem%3EWrapped%3C%2Fem%3E%7CTUE%3A%3ABuild%20this%20%3Cem%3Ein%202027%3C%2Fem%3E%7CWED%3A%3AYour%202026%20%3Cem%3Ewin%3C%2Fem%3E%7CTHU%3A%3AHoliday%20small%20talk%2C%20%3Cem%3Eupgraded%3C%2Fem%3E%7CFRI%3A%3AFounders%20%3Cem%3EFriday%3C%2Fem%3E

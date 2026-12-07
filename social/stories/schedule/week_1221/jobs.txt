@@ -1,0 +1,9 @@
+01_Mon_1221_1000_First_Day_Of_Winter_To-Do|mon&kicker=FIRST%20DAY%20OF%20WINTER&items=Confirm%20who%E2%80%99s%20covering%20your%20shifts%7CText%20the%20friend%20working%20Christmas%7CBuy%20the%20gift%20you%20keep%20forgetting%7CSleep%20before%20you%20celebrate%7CMake%20one%20introduction
+02_Tue_1222_1000_Tech_Tuesday_Set_Your_Out_Of_Office|ooo
+03_Wed_1223_1000_Wellness_Wednesday_Were_Human_Too|wed&quote=We%E2%80%99re%20people%2C%20too.%20We%E2%80%99re%20human%2C%20too.&by=DR.%20ALEXA%20ROSE%3Cbr%3EPEDIATRIC%20NEUROSURGEON
+04_Thu_1224_1000_Check_On_Your_Doctor_Friends_Christmas|check&inv&kicker=CHRISTMAS%20EVE%20CHECK-IN&sub=Christmas%20is%20magic%20for%20most%20of%20us.%20In%20the%20hospital%2C%20it%E2%80%99s%20another%20long%20shift.&bubble=Merry%20Christmas%21%20Thinking%20of%20you%20on%20shift.%20No%20need%20to%20text%20back.&items=Text%20them%20before%20their%20shift%20starts.%7CSave%20them%20a%20plate%2C%20even%20if%20it%E2%80%99s%20late.%7CDrop%20off%20coffee%20for%20the%20whole%20unit.%7CAsk%20how%20they%E2%80%99re%20really%20doing.
+05_Thu_1224_1800_If_Youre_Working_Tonight|onshift
+06_Fri_1225_1000_Merry_Christmas_Happy_Holidays|xmas
+07_Sat_1226_1000_Weekend_Prescription_Recovery_Edition|sat&kicker=HOLIDAY%20RECOVERY%20EDITION&items=Leftovers%20count%20as%20cooking.%7CA%20long%20walk%2C%20no%20destination.%7CReturn%20nothing%20today.%7CNap%20like%20it%E2%80%99s%20your%20job.%7CText%20the%20friends%20you%20missed.
+08_Sat_1226_1800_Happy_Kwanzaa|kwanzaa
+09_Sun_1227_1800_Sunday_Reset_Close_Out_The_Year|sunrest&head=Close%20out%7C%3Cem%3Ethe%20year%3C%2Fem%3E&sub=Before%20the%20new%20year%2C%20give%20this%20one%20a%20proper%20ending.&items=Write%20down%20three%20wins%20from%202026.%7CPick%20one%20thing%20to%20leave%20in%202026.%7CText%20someone%20who%20made%20your%20year.&label=SAVE%20THIS%20FOR%20NEW%20YEAR%E2%80%99S&note=Send%20it%20to%20someone%20who%20had%20a%20big%20year.
