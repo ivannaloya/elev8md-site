@@ -498,13 +498,14 @@
         ${footer()}`;
     },
     sunrest: () => {
-      stage.className = 'dark warm';
+      stage.className = params.has('light') ? 'light' : 'dark warm';
       const items = params.get('items') ? params.get('items').split('|') : ['Make a breakfast worth sitting down for.', 'Put one fun thing on this week\u2019s calendar.', 'Text someone you\u2019re grateful for.'];
       const head = params.get('head') ? params.get('head').split('|') : ['Rest is part', '<em>of the work</em>'];
       return `
         <div id="stars" class="layer"></div>
         <div class="horizon" id="horizon"></div>
         ${topRow('SUNDAY RESET')}
+        ${params.has('light') ? `<svg class="layer" width="720" height="1280"><defs><radialGradient id="sunr" cx="50%" cy="50%"><stop offset="0" stop-color="#f3c77e"/><stop offset="1" stop-color="#e0a85a" stop-opacity="0"/></radialGradient></defs><circle id="blob" cx="560" cy="1180" r="200" fill="url(#sunr)"/></svg>` : ''}
         ${headline(head, 280, 96)}
         <div class="sub" style="top:500px;width:540px;font-size:34px;line-height:40px" data-a="fade" data-t="1.5">${params.get('sub') || 'Slow Sundays are how good weeks begin.'}</div>
         <div class="nlist" style="top:640px">${items.map((t, i) => `<div class="row" data-a="slide" data-t="${2.2 + i * 0.22}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
