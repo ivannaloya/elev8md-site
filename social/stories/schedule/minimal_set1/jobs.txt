@@ -1,0 +1,3 @@
+Frame1_In_Case_No_One_Told_You|minimal&text=In%20case%20no%20one%20told%20you%7Ctoday%E2%80%A6
+Frame2_Arrows|minimal&text=%3E%3E%3E
+Frame3_For_Everyone_In_Medicine|minimal&text=You%20made%20a%20difference%20today.%7CYou%20did%20more%20than%20anyone%20saw.%7CIt%E2%80%99s%20okay%20to%20be%20tired.%7CYou%E2%80%99re%20allowed%20to%20rest.%7CYou%20are%20more%20than%20your%20job.%7CWe%20see%20you.

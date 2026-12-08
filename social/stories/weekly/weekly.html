@@ -740,6 +740,20 @@
         ${cta(955, 'SHARE THE JOY', 'heart', 'Tag someone celebrating.')}
         ${footer()}`;
     },
+
+    // Minimal text frames (TikTok photo-mode style): black, centered white text, posted as a 3 frame Story sequence.
+    minimal: () => {
+      stage.className = 'dark';
+      stage.style.background = '#000';
+      const lines = (params.get('text') || '').split('|');
+      const big = lines.length === 1 && lines[0].length < 6;
+      return `
+        <img class="logo" src="logo-badge.png" alt="" style="display:none">
+        <div style="position:absolute;left:60px;right:60px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center">
+          <div data-a="fade" data-t="0.3" style="font-family:'Inter';font-weight:500;font-size:${big ? 40 : 34}px;line-height:1.38;color:#fff;letter-spacing:${big ? '0.12em' : '0'}">${lines.join('<br>')}</div>
+        </div>
+        <div style="position:absolute;right:48px;top:1070px;font-family:'Inter';font-weight:500;font-size:12px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">@FRIENDS_OF_MEDICINE</div>`;
+    },
   };
   stage.innerHTML = DAYS[DAY]();
   // ?inv flips a cream story onto the black background.
