@@ -615,7 +615,7 @@
         ${headline(['2026,', '<em>wrapped</em>'], 290, 120)}
         <div class="sub" style="top:540px;width:520px;font-size:31px;line-height:37px" data-a="fade" data-t="1.4">A year of rooms worth showing up for:</div>
         <div class="nlist" style="top:600px">${items.map((t, i) => `<div class="row" style="font-size:26px;height:52px;line-height:52px" data-a="slide" data-t="${1.9 + i * 0.3}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
-        ${cta(965, 'ONE MORE BEFORE 2027', 'arrow', 'Unwind Thursday, Fort Lauderdale, Dec 17. Link in bio.')}
+        ${cta(965, 'SEND THIS TO SOMEONE FROM THE ROOM', 'arrow', 'Thank you for being part of it.')}
         ${footer()}`;
     },
     techwish: () => {
@@ -661,7 +661,7 @@
     },
     smalltalk: () => {
       stage.className = 'dark';
-      const ask = ['What’s the best thing you learned this year?', 'Who should I meet tonight?', 'What are you building next?'];
+      const ask = ['What’s the best thing you learned this year?', 'Who should I meet?', 'What are you building next?'];
       const be = ['Phone in your pocket, not your hand.', 'Listen to understand, not to reply.', 'Remember one name. Use it twice.'];
       const rows = (list, t0) => list.map((t, i) => `<div class="row" style="font-size:27px" data-a="slide" data-t="${t0 + i * 0.25}"><span class="num">0${i + 1}</span>${t}</div>`).join('');
       return `
@@ -672,7 +672,7 @@
         <div class="nlist" style="top:495px">${rows(ask, 1.8)}</div>
         <div class="caps" style="position:absolute;left:67px;top:675px;color:var(--gold)" data-a="fade" data-t="2.7">AND BE THERE:</div>
         <div class="nlist" style="top:700px">${rows(be, 3.0)}</div>
-        ${cta(955, 'SAVE THIS FOR TONIGHT', 'arrow', 'Headed to Unwind Thursday in Fort Lauderdale? Bring these.')}
+        ${cta(955, 'SAVE THIS FOR YOUR NEXT PARTY', 'arrow', 'Send it to your plus one.')}
         ${footer()}`;
     },
     ooo: () => {
