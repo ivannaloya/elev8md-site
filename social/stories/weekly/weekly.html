@@ -611,7 +611,7 @@
           <filter id="wc7"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="40"/></filter>
           <radialGradient id="tg7" cx="40%" cy="40%"><stop offset="0" stop-color="#2a8378"/><stop offset="1" stop-color="#16564f"/></radialGradient></defs>
           <circle id="blob" cx="650" cy="250" r="200" fill="url(#tg7)" filter="url(#wc7)" opacity="0.92"/></svg>
-        ${topRow('2026 WRAPPED')}
+        ${topRow(params.get('kicker') || '2026 WRAPPED')}
         ${headline(['2026,', '<em>wrapped</em>'], 290, 120)}
         <div class="sub" style="top:540px;width:520px;font-size:31px;line-height:37px" data-a="fade" data-t="1.4">A year of rooms worth showing up for:</div>
         <div class="nlist" style="top:600px">${items.map((t, i) => `<div class="row" style="font-size:26px;height:52px;line-height:52px" data-a="slide" data-t="${1.9 + i * 0.3}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>

@@ -1,4 +1,4 @@
-01_Mon_1214_1000_2026_Wrapped_v2|wrapped
+01_Mon_1214_1000_2026_Wrapped_v3|wrapped&kicker=BEFORE%20MONDAY%20ENDS
 02_Tue_1215_1000_Tech_Tuesday_Build_This_In_2027_QUESTION|techwish&final=1
 03_Tue_1215_1800_Guess_The_Specialty_QUIZ_v2|guess&final=1
 04_Wed_1216_1000_Your_2026_Win_ADD_YOURS|win&final=1
