@@ -767,6 +767,27 @@
         ${cta(955, 'SEND THIS TO SOMEONE WHO NEEDS TO UNPLUG', 'arrow', 'Happy holidays from Friends of Medicine.')}
         ${footer()}`;
     },
+
+    checkin: () => {
+      stage.className = 'light';
+      const back = ['One healthy habit I kept: ________', 'One goal I hit: ________'];
+      const ahead = ['One fitness goal I’ll start: ________', 'One habit I’m leaving in 2026: ________'];
+      const rows = (list, t0) => list.map((t, i) => `<div class="row" style="font-size:27px" data-a="slide" data-t="${t0 + i * 0.25}"><span class="num">0${i + 1}</span>${t}</div>`).join('');
+      return `
+        <svg class="layer" width="720" height="1280"><defs>
+          <filter id="wc10"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="51"/><feDisplacementMap in="SourceGraphic" scale="40"/></filter>
+          <radialGradient id="tg10" cx="40%" cy="40%"><stop offset="0" stop-color="#2a8378"/><stop offset="1" stop-color="#16564f"/></radialGradient></defs>
+          <circle id="blob" cx="680" cy="1150" r="200" fill="url(#tg10)" filter="url(#wc10)" opacity="0.9"/></svg>
+        ${topRow('WELLNESS WEDNESDAY')}
+        ${headline(['Your wellness', '<em>check-in</em>'], 280, 96)}
+        <div class="sub" style="top:480px;width:560px;font-size:31px;line-height:37px" data-a="fade" data-t="1.4">Before the year ends, take a minute:</div>
+        <div class="caps" style="position:absolute;left:67px;top:560px;color:var(--teal)" data-a="fade" data-t="1.8">LOOKING BACK AT 2026</div>
+        <div class="nlist" style="top:585px">${rows(back, 2.0)}</div>
+        <div class="caps" style="position:absolute;left:67px;top:715px;color:var(--teal)" data-a="fade" data-t="2.6">LOOKING AHEAD TO 2027</div>
+        <div class="nlist" style="top:740px">${rows(ahead, 2.8)}</div>
+        ${cta(905, 'SCREENSHOT AND FILL IT IN', 'arrow', 'Share it on your story and tag @friends_of_medicine')}
+        ${footer()}`;
+    },
   };
   stage.innerHTML = DAYS[DAY]();
   // ?inv flips a cream story onto the black background.
