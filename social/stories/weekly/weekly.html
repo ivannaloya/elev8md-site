@@ -754,6 +754,19 @@
         </div>
         <div style="position:absolute;right:48px;top:1070px;font-family:'Inter';font-weight:500;font-size:12px;letter-spacing:0.08em;color:rgba(255,255,255,0.85)">@FRIENDS_OF_MEDICINE</div>`;
     },
+
+    unplug: () => {
+      stage.className = 'dark';
+      const items = ['Phone out of the bedroom tonight.', 'Notifications off for one app.', 'Grayscale your screen after 9 PM.', 'One meal with no phones on the table.', 'Swap one scroll for a walk.'];
+      return `
+        <canvas id="mesh" class="layer" width="1080" height="1920" style="width:720px;height:1280px;opacity:0.3"></canvas>
+        ${topRow('TECH TUESDAY')}
+        ${headline(['How to unwind', '<em>from tech</em>'], 280, 96)}
+        <div class="sub" style="top:490px;width:560px;font-size:31px;line-height:37px" data-a="fade" data-t="1.4">Five easy ways to log off this week:</div>
+        <div class="nlist" style="top:580px">${items.map((t, i) => `<div class="row" data-a="slide" data-t="${1.9 + i * 0.25}"><span class="num">0${i + 1}</span>${t}</div>`).join('')}</div>
+        ${cta(955, 'SEND THIS TO SOMEONE WHO NEEDS TO UNPLUG', 'arrow', 'Happy holidays from Friends of Medicine.')}
+        ${footer()}`;
+    },
   };
   stage.innerHTML = DAYS[DAY]();
   // ?inv flips a cream story onto the black background.
@@ -848,7 +861,7 @@
       const u = k / (cols - 1), v = r / (rows - 1);
       const x = -40 + u * 800, depth = 0.55 + v * 0.45;
       // With a quote on screen, the wave sits lower and flatter so it stays under the text.
-      const [mb, ms, ma] = params.get('quote') || stage.querySelector('.askbox') ? [860, 90, 0.4] : [610, 190, 1];
+      const [mb, ms, ma] = params.get('quote') || stage.querySelector('.askbox') || DAY === 'unplug' ? [860, 90, 0.4] : [610, 190, 1];
       const y = mb + v * ms - (Math.sin(u * 6 + t * 0.9) * 40 + Math.cos(u * 3.3 - t * 0.6 + v * 2) * 30 + Math.exp(-((u - 0.62) ** 2) / 0.02) * 110) * depth * ma;
       pts.push([x, y, depth]);
     }
