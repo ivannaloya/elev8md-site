@@ -788,6 +788,21 @@
         ${cta(905, 'SCREENSHOT AND FILL IT IN', 'arrow', 'Share it on your story and tag @friends_of_medicine')}
         ${footer()}`;
     },
+
+    clockout: () => {
+      stage.className = 'dark';
+      return `
+        <div id="bokeh" class="layer"></div>
+        ${topRow('FRIENDLY REMINDER')}
+        ${headline(['Work hard.', '<em>Unwind well.</em>'], 280, 110)}
+        <div class="sub" style="top:540px;width:560px;font-size:34px;line-height:40px" data-a="fade" data-t="1.4">Because ambition and balance can coexist.</div>
+        <div id="clkTrack" style="position:absolute;left:67px;top:690px;width:300px;height:120px;border-radius:60px;background:#1f6e66;box-shadow:0 0 30px rgba(63,165,151,0.35)">
+          <div id="clkKnob" style="position:absolute;top:10px;left:10px;width:100px;height:100px;border-radius:50%;background:var(--cream);box-shadow:0 6px 16px rgba(0,0,0,0.35)"></div>
+        </div>
+        <div id="clkLabel" style="position:absolute;left:400px;top:735px;font-family:'Inter';font-weight:600;font-size:18px;letter-spacing:0.28em;color:var(--glow)">ON SHIFT</div>
+        ${cta(955, 'CLOCK OUT', 'arrow', 'Send this to someone still at work.')}
+        ${footer()}`;
+    },
   };
   stage.innerHTML = DAYS[DAY]();
   // ?inv flips a cream story onto the black background.
@@ -999,6 +1014,17 @@
       else { k = 1 - 0.5 * io(Math.min(1, (t - 5.5) / 4)); word = 'BREATHE OUT'; }
       br.style.transform = `scale(${k})`;
       const lb = document.getElementById('breathLabel'); lb.textContent = word; lb.style.opacity = easeOut(prog(t, 0.6, 1.2));
+    }
+    const ck = document.getElementById('clkKnob');
+    if (ck) {
+      const tr = document.getElementById('clkTrack'), lb = document.getElementById('clkLabel');
+      const pin = easeOut(prog(t, 1.8, 2.4)), p = prog(t, 3.0, 3.6), q = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      tr.style.opacity = pin; lb.style.opacity = pin;
+      ck.style.left = `${10 + 180 * q}px`;
+      tr.style.background = q > 0.5 ? '#e0a85a' : '#1f6e66';
+      tr.style.boxShadow = q > 0.5 ? '0 0 34px rgba(224,168,90,0.45)' : '0 0 30px rgba(63,165,151,0.35)';
+      lb.textContent = q > 0.5 ? 'OFF THE CLOCK' : 'ON SHIFT';
+      lb.style.color = q > 0.5 ? 'var(--gold)' : 'var(--glow)';
     }
     SNOW.forEach(f => {
       const y = ((f.y0 + t * f.sp) % 1400) - 60, x = f.x + Math.sin(t * 0.8 + f.ph) * 22;
