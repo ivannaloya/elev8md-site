@@ -26,6 +26,7 @@ so check each quote against its reel before posting. Get the speaker's OK before
 
 | Quote | Speaker | Reel |
 |---|---|---|
+| "You feed off of each other, you learn off of each other, and you win together." | Sam Tejada, Founder & CEO, Liquivida (used Dec 18 Founders Friday story) | His Founders Friday interview, 7:30 |
 | "A lot of things I never thought I could do are actually not as difficult." | Dr. Morad Askari, founder, Revive Surgical Institute (used Dec 18) | https://www.instagram.com/p/DgQz5UDhXIH/ |
 | "If you experience success, you should be able to share that with others and it all comes back to you." | Guest on Money and Medicine, not named | https://www.instagram.com/p/DfilAF-xc9-/ |
 | "I walked into the room not looking for a job, and I actually walked out with a life-changing opportunity." | Elizabet Genis, PA-C (tagged), physician assistant, not a founder. She joined Sam Tejada's team (CEO, Liquivida Wellness Center) | https://www.instagram.com/p/Dd1rCp0tRxC/ |
